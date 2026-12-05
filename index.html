@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2b">
+  <title>fish sort puzzle 原型</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1>fish sort puzzle 原型</h1>
+    </div>
+    <div class="run"><span id="run-label">基准关</span><strong id="seed-label">种子 1202</strong></div>
+  </header>
+  <main class="layout">
+    <section class="table" aria-label="游戏区">
+      <div class="board-head">
+        <h2>活动订单</h2>
+        <div class="progress-count"><strong id="sent">0</strong><span id="total"> / 120 条</span></div>
+      </div>
+      <div id="orders" class="orders"></div>
+      <div class="surface">
+        <div class="inlet"><span></span>补货口<span></span></div>
+        <div id="viewport" class="viewport" aria-label="点选泡泡中的鱼">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="targets" class="targets"></div>
+          <div id="finish" class="finish" hidden>
+            <div><h2 id="finish-title"></h2><p id="finish-desc"></p>
+              <button type="button" class="primary" data-restart>重玩这个布局</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="holding">
+        <h2>暂存格 <span id="holding-count">0 / 5</span></h2>
+        <ol id="holding-slots" aria-label="暂存鱼"></ol>
+      </div>
+      <output id="last-move" class="last-move" aria-live="polite">点鱼入缸。泡里最后一条鱼被取走后，上方会补货。</output>
+    </section>
+
+    <aside class="sidebar" aria-label="关卡设置和观测">
+      <section class="panel">
+        <div class="panel-head"><h2>关卡设置</h2><button type="button" data-restart class="quiet">重开同局</button></div>
+        <form id="settings">
+          <label>关卡<select id="scenario"><option value="level4">订单难度对照 · 120 条</option><option value="baseline">基准关 · 120 条</option><option value="lesson">清泡练习 · 12 条</option></select></label>
+          <label id="shortage-count-field">换单时缺鱼的比例<select id="shortage-count" aria-describedby="scenario-hint"></select></label>
+          <div class="fields">
+            <label id="mix-field">泡泡配比<select id="mix">
+              <option value="balanced">均衡</option><option value="small_heavy">小泡偏多</option><option value="large_heavy">大泡偏多</option>
+            </select></label>
+            <label id="variant-field">障碍<select id="variant">
+              <option value="plain">无</option><option value="single_ice">单冰泡</option><option value="ice">双冰泡</option><option value="key">钥匙与链锁</option>
+            </select></label>
+            <label id="seed-field">种子<input id="seed" type="number" required min="0" max="4294967295" step="1" value="1202"></label>
+            <label id="concurrent-field">活动订单<select id="concurrent"></select></label>
+            <label>暂存格<select id="capacity"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+          </div>
+          <p class="hint" id="scenario-hint">同种子只改活动订单数，鱼池和泡泡布局保持一致。</p>
+          <button type="submit" class="primary">按参数开局</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>局面观察</h2>
+        <dl class="stats">
+          <div><dt>当前可点</dt><dd id="visible">0</dd></div>
+          <div><dt>可直接入缸</dt><dd id="matched">0</dd></div>
+          <div><dt>最高暂存</dt><dd id="peak">0</dd></div>
+        </dl>
+        <div class="mix-summary"><span>不同大小的泡泡</span><div id="mix-counts"></div></div>
+        <dl class="turn-stats">
+          <div><dt>刚露出</dt><dd id="exposed">0 条</dd></div>
+          <div><dt>刚从暂存入缸</dt><dd id="released">0 条</dd></div>
+        </dl>
+        <details><summary>本局路线验证</summary><p class="hint" id="route-status"></p></details>
+      </section>
+      <section class="panel guide">
+        <h2>取鱼规则</h2>
+        <p id="rule-guide">点中的鱼优先进同种订单。其余进入暂存，结算后填满会结束。</p>
+        <p class="hint">合成关卡依据试玩记录设计，采用原创布局和图形。</p>
+        <p class="hint" id="render-status" hidden>当前用平面模式显示，取鱼规则一致。</p>
+      </section>
+    </aside>
+  </main>
+  <noscript><p>开启 JavaScript 后即可试玩。</p></noscript>
+</body>
+</html>
+
